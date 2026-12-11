@@ -14,13 +14,7 @@
 | **Private AI Agent Deployment** | Custom agent on your infrastructure (VPS/cloud). Your data stays yours. | I build and hand over; ongoing maintenance available as retainer |
 | **Full-Stack Lightweight Products** | WeChat Mini Programs, Telegram Bots, internal tools — from zero to deployed | I ship working software, not wireframes |
 
----
-
-## Live Demo — See It Running
-
-**Schedule a 15-minute Zoom walkthrough.** I'll show you real projects running, answer architecture questions on the spot, and scope your project in the same call.
-
-👉 **[Book a Call](https://calendly.com/)** ← _Calendly link to be added_
+→ [See a sample AI Workflow Mapping deliverable](samples/workflow-mapping-preview.html)
 
 ---
 
@@ -37,7 +31,7 @@ A complete AI product: behavioral interview → structured diagnosis → zero-to
 | **Rendering** | 515-line Python renderer — zero AI token cost for final report output |
 | **Deployment** | H5 web app, session-isolated, zero third-party dependencies |
 
-→ [`career-compass/`](career-compass/)
+→ [`career-compass/`](career-compass/)  ·  [See a synthetic report sample](career-compass/report_preview.html)
 
 ### ☀️ SummerPlan — WeChat Mini Program
 
@@ -57,8 +51,4 @@ Personal full-stack project: WeChat Cloud Development, goal tracking app. ~280 l
 
 I deliver outcomes, not hours. Every project starts with a scope document. Every deliverable ships with clear boundaries.
 
-**Find me on Fiverr:** _[gig links to be added]_
-
----
-
-*Anchor · Built on 20 years of enterprise delivery. Zero project failures. One person. Real results.*
+*Anchor · Built on 20 years of enterprise delivery. One person. Real results.*
