@@ -1,0 +1,19 @@
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+*.pem
+*-key.pem
+credentials.json
+
+# IDE
+.vscode/
+.idea/

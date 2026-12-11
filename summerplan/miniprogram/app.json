@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/goals/goals"
+  ],
+  "window": {
+    "navigationBarTitleText": "暑假计划",
+    "navigationBarBackgroundColor": "#8B5CF6",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F6F1FF"
+  },
+  "tabBar": {
+    "color": "#8A7AA0",
+    "selectedColor": "#8B5CF6",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/goals/goals",
+        "text": "目标"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

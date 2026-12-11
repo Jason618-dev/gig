@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="header">
+    <view class="title">🎯 暑假目标</view>
+    <view class="subtitle">把大目标拆成每天能完成的小行动</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">新增目标</view>
+
+    <input
+      class="input"
+      placeholder="例如：阅读 10 本书"
+      value="{{goalTitle}}"
+      bindinput="onTitleInput"
+    />
+
+    <textarea
+      class="textarea"
+      placeholder="写一点说明，例如每天读 20 分钟"
+      value="{{goalDesc}}"
+      bindinput="onDescInput"
+    />
+
+    <button class="add-btn" bindtap="addGoal">添加目标</button>
+  </view>
+
+  <view class="card">
+    <view class="section-title">我的目标</view>
+
+    <view wx:for="{{goals}}" wx:key="id" class="goal-item">
+      <view class="goal-title">{{item.title}}</view>
+      <view class="goal-desc">{{item.desc}}</view>
+
+      <view class="progress-bg">
+        <view class="progress-bar" style="width: {{item.progress + '%'}};"></view>
+      </view>
+
+      <view class="progress-text">完成进度 {{item.progress}}%</view>
+    </view>
+  </view>
+</view>

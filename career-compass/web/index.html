@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>30+ 能力资产与不归零转行导航</title>
+<style>
+  :root {
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --ai-bg: #ffffff;
+    --user-bg: #2563eb;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--ink);
+  }
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    box-shadow: 0 0 24px rgba(15,23,42,0.06);
+  }
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .header-title { font-size: 15px; font-weight: 700; }
+  .header-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+  .reset-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  /* Setup Screen */
+  .setup-screen {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .scope-banner {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  .goal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .goal-opt {
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    background: #fff;
+    cursor: pointer;
+    color: #334155;
+  }
+  .goal-opt.active {
+    border-color: var(--primary);
+    background: #eff6ff;
+    color: var(--primary);
+  }
+  .tabs {
+    display: flex;
+    background: #e2e8f0;
+    border-radius: 10px;
+    padding: 3px;
+    margin-bottom: 12px;
+  }
+  .tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #475569;
+  }
+  .tab.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 8px 0 4px;
+  }
+  textarea, input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    background: #f8fafc;
+  }
+  textarea:focus, input[type="text"]:focus {
+    border-color: var(--primary);
+    background: #fff;
+  }
+  .file-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .file-btn {
+    display: inline-block;
+    background: #f1f5f9;
+    border: 1px dashed #94a3b8;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: #334155;
+    cursor: pointer;
+  }
+  .file-name { font-size: 12px; color: var(--primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .primary-btn {
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  /* Chat Screen */
+  .chat-screen {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .progress-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .progress-track {
+    height: 3px;
+    background: #e2e8f0;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .report-cta {
+    background: #10b981;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .msg {
+    max-width: 86%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .msg.ai {
+    align-self: flex-start;
+    background: var(--ai-bg);
+    border: 1px solid var(--line);
+    border-top-left-radius: 4px;
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: var(--user-bg);
+    color: #fff;
+    border-top-right-radius: 4px;
+  }
+  .input-bar {
+    background: #fff;
+    border-top: 1px solid var(--line);
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  .input-bar textarea {
+    flex: 1;
+    max-height: 110px;
+    min-height: 40px;
+    resize: none;
+    padding: 9px 12px;
+    font-size: 14.5px;
+  }
+  .send-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .send-btn:disabled { opacity: 0.5; }
+  /* Success Modal removed (report opens directly) */
+  .hidden { display: none !important; }
+  .loading-tip { font-size: 12.5px; color: var(--muted); text-align: center; padding: 6px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <div class="header-title">Career Compass 30+</div>
+      <div class="header-sub">能力资产盘点与不归零转行导航 · 单会话独立隔离</div>
+    </div>
+    <button class="reset-btn" onclick="resetSession()">新会话</button>
+  </div>
+
+  <!-- Setup Screen -->
+  <div id="setupScreen" class="setup-screen">
+    <div class="scope-banner">
+      <strong>能力边界说明：</strong>本工具面向工作 <strong>3~15 年</strong>、面临职业瓶颈或转型决策的职场人，基于 BEI 行为访谈与 Realise2 能量审计模型生成报告；不适用于纯零经验或期待“算命式答案”的场景。每位用户会话完全独立隔离。
+    </div>
+
+    <div class="card">
+      <div class="card-title">1. 你本次最想解决的核心问题（必选）</div>
+      <div class="goal-grid">
+        <div class="goal-opt active" data-goal="换赛道找工作" onclick="pickGoal(this)">换赛道找工作</div>
+        <div class="goal-opt" data-goal="在职搞副业变现" onclick="pickGoal(this)">在职搞副业变现</div>
+        <div class="goal-opt" data-goal="做独立产品 / 自由职业" onclick="pickGoal(this)">独立产品 / 自由职业</div>
+        <div class="goal-opt" data-goal="纯盘点个人能力资产" onclick="pickGoal(this)">纯盘点能力资产</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2. 提供基础背景（可选 · 加速访谈）</div>
+      <div class="tabs">
+        <button class="tab active" id="tabResume" onclick="switchInput('resume')">我有简历（约6轮）</button>
+        <button class="tab" id="tabNoResume" onclick="switchInput('noresume')">无简历·30秒填空</button>
+      </div>
+
+      <div id="resumeBox">
+        <div class="file-row">
+          <label class="file-btn">
+            上传简历 (.docx / .txt)
+            <input type="file" id="resumeFile" accept=".docx,.txt,.md" class="hidden" onchange="handleFile(this)" />
+          </label>
+          <span id="fileName" class="file-name">未选择文件</span>
+        </div>
+        <textarea id="resumeText" rows="5" placeholder="或者直接在这里粘贴你的简历、年终总结或 2~3 段项目经历..."></textarea>
+      </div>
+
+      <div id="noResumeBox" class="hidden">
+        <label class="field-label">① 工作年限与所在行业</label>
+        <input type="text" id="qYears" placeholder="例：10年，制造业 / 互联网 / 政企软件" />
+        <label class="field-label">② 做过最久的 1~2 个核心岗位</label>
+        <input type="text" id="qRole" placeholder="例：售前解决方案、产品经理" />
+        <label class="field-label">③ 平时最顺手的硬技能 / 工具</label>
+        <input type="text" id="qSkills" placeholder="例：Python、数据分析、方案架构" />
+        <label class="field-label">④ 过去拿过最体面结果的 1 件事</label>
+        <input type="text" id="qWin" placeholder="例：独立上线过小程序 / 拿下过重点项目" />
+      </div>
+    </div>
+
+    <button id="startBtn" class="primary-btn" onclick="startInterview()">开始深度访谈</button>
+  </div>
+
+  <!-- Chat Screen -->
+  <div id="chatScreen" class="chat-screen">
+    <div class="progress-bar">
+      <span id="progressText">当前第 1 / 约 6 轮</span>
+      <button id="reportBtn" class="report-cta hidden" onclick="generateReport()">生成报告</button>
+    </div>
+    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    <div id="messages" class="messages"></div>
+    <div id="loadingTip" class="loading-tip hidden">AI 顾问正在分析你的回答...</div>
+    <div class="input-bar">
+      <textarea id="chatInput" rows="1" placeholder="输入你的真实经历或想法..."></textarea>
+      <button id="sendBtn" class="send-btn" onclick="sendMessage()">发送</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let sessionId = null;
+let selectedGoal = "换赛道找工作";
+let inputMode = "resume";
+let turnCount = 0;
+let expectedTurns = 6;
+let reportGenerating = false;
+
+function pickGoal(el) {
+  document.querySelectorAll('.goal-opt').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  selectedGoal = el.dataset.goal;
+}
+
+function switchInput(mode) {
+  inputMode = mode;
+  document.getElementById('tabResume').classList.toggle('active', mode === 'resume');
+  document.getElementById('tabNoResume').classList.toggle('active', mode === 'noresume');
+  document.getElementById('resumeBox').classList.toggle('hidden', mode !== 'resume');
+  document.getElementById('noResumeBox').classList.toggle('hidden', mode !== 'noresume');
+}
+
+async function handleFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  document.getElementById('fileName').textContent = file.name + " (解析中...)";
+  const fd = new FormData();
+  fd.append("file", file);
+  try {
+    const res = await fetch("/api/parse-file", { method: "POST", body: fd });
+    const data = await res.json();
+    if (data.text) {
+      document.getElementById('resumeText').value = data.text;
+      document.getElementById('fileName').textContent = file.name + " ✓";
+    } else {
+      alert(data.error || "文件解析失败");
+    }
+  } catch (e) {
+    alert("上传失败：" + e.message);
+  }
+}
+
+function addMsg(role, text) {
+  const box = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function startInterview() {
+  const btn = document.getElementById('startBtn');
+  let background = "";
+  if (inputMode === "resume") {
+    background = document.getElementById('resumeText').value.trim();
+  } else {
+    const parts = [
+      "工作年限与行业：" + document.getElementById('qYears').value.trim(),
+      "核心岗位：" + document.getElementById('qRole').value.trim(),
+      "顺手硬技能/工具：" + document.getElementById('qSkills').value.trim(),
+      "最体面结果：" + document.getElementById('qWin').value.trim()
+    ];
+    background = parts.join("\n");
+  }
+
+  btn.disabled = true;
+  btn.textContent = "正在开启独立访谈会话...";
+  try {
+    const res = await fetch("/api/start", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        goal: selectedGoal,
+        has_resume: inputMode === "resume" && background.length > 30,
+        background: background
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    sessionId = data.session_id;
+    expectedTurns = (inputMode === "resume" && background.length > 30) ? 6 : 8;
+    turnCount = 1;
+    document.getElementById('setupScreen').style.display = 'none';
+    document.getElementById('chatScreen').style.display = 'flex';
+    addMsg("ai", data.reply);
+    updateProgress();
+  } catch (e) {
+    alert("启动失败：" + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "开始深度访谈";
+  }
+}
+
+function updateProgress() {
+  const pct = Math.min(100, Math.round((turnCount / expectedTurns) * 100));
+  document.getElementById('progressFill').style.width = pct + "%";
+  if (turnCount >= expectedTurns) {
+    document.getElementById('progressText').textContent = `信息已足够 · 可随时点击右侧生成报告`;
+  } else {
+    document.getElementById('progressText').textContent = `当前第 ${turnCount} / 约 ${expectedTurns} 轮`;
+  }
+  if (turnCount >= 4) {
+    document.getElementById('reportBtn').classList.remove('hidden');
+  }
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || !sessionId) return;
+  input.value = "";
+  addMsg("user", text);
+  document.getElementById('sendBtn').disabled = true;
+  const tipEl = document.getElementById('loadingTip');
+  tipEl.textContent = "AI 顾问正在分析你的回答…";
+  tipEl.classList.remove('hidden');
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId, message: text })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    turnCount++;
+    if (data.reply) addMsg("ai", data.reply);
+    updateProgress();
+    if (data.ready_for_report) {
+      generateReport();
+    }
+  } catch (e) {
+    addMsg("ai", "请求出错：" + e.message);
+  } finally {
+    document.getElementById('sendBtn').disabled = false;
+    document.getElementById('loadingTip').classList.add('hidden');
+  }
+}
+
+async function generateReport() {
+  if (!sessionId || reportGenerating) return;
+  reportGenerating = true;
+  const btn = document.getElementById('reportBtn');
+  btn.disabled = true;
+  btn.textContent = "生成中...";
+  const tip = document.getElementById('loadingTip');
+  tip.textContent = "正在调用强模型生成结构化诊断，并渲染你的专属报告，请稍候…";
+  tip.classList.remove('hidden');
+  try {
+    const res = await fetch("/api/report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    // 生成成功：直接进入图片版结果页
+    window.location.href = data.report_url;
+  } catch (e) {
+    reportGenerating = false;
+    btn.disabled = false;
+    btn.textContent = "生成报告";
+    tip.classList.add('hidden');
+    alert("生成报告失败：" + e.message);
+  }
+}
+
+function resetSession() {
+  if (confirm("开启全新独立会话？（当前对话不会带入新会话）")) {
+    location.reload();
+  }
+}
+</script>
+</body>
+</html>

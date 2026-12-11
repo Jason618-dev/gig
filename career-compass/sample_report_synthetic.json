@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "30+ 个人能力资产与不归零转行导航报告",
+    "user_name": "[合成样例]",
+    "profile_tag": "[合成样例 · 非真实数据]",
+    "generated_date": "2026-12-10",
+    "scope_note": "本报告适用于有 3~15 年真实职场经历、面临瓶颈或转型决策的职场人。此为合成样例，非真实个人数据。"
+  },
+  "one_liner": "这是一个合成示例报告，用于展示 Career Compass 生成器输出格式与结构。",
+  "realise2_intro": {
+    "title": "为什么看「能力-能量四象限」？（Realise2 模型）",
+    "summary": "英国心理学家 Alex Linley 提出：决定 30+ 职场人能否突围的，不只是「你擅长什么」，而是「做这件事让你回血还是耗电」。"
+  },
+  "interview_evidence": [
+    { "stage": "行为证据", "quote": "[合成样例]", "signal": "[合成样例]" }
+  ],
+  "quadrants": {
+    "top_right": { "label": "核心护城河区", "axis": "高产+回血", "motto": "全力放大", "items": ["[合成样例]"] },
+    "bottom_right": { "label": "高耗熟练工陷阱", "axis": "高产+耗电", "motto": "坚决逃离", "items": ["[合成样例]"] },
+    "top_left": { "label": "潜力探索区", "axis": "低产+回血", "motto": "小步试水", "items": ["[合成样例]"] },
+    "bottom_left": { "label": "果断绕行区", "axis": "低产+耗电", "motto": "果断止损", "items": ["[合成样例]"] }
+  },
+  "assets": [
+    { "name": "[合成样例能力1]", "confidence": "示例", "essence": "[合成]", "evidence": "[合成]", "env": "[合成]" }
+  ],
+  "paths": [
+    { "tag": "路径 A", "title": "[合成路径示例]", "reuse": "N/A", "how": "[合成]", "risk": "[合成]" }
+  ],
+  "plan_30d": [
+    { "phase": "示例阶段", "actions": "[合成样例]", "goal": "[合成样例]" }
+  ]
+}
